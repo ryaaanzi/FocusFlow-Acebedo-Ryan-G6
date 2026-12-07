@@ -33,6 +33,26 @@ class RegistrationForm(UserCreationForm):
             'password2',
         ]
 
+    def clean_first_name(self):
+        first_name = self.cleaned_data.get('first_name')
+
+        if not first_name or not first_name.strip():
+            raise forms.ValidationError(
+                "First name cannot be empty."
+            )
+
+        return first_name.strip()
+
+    def clean_last_name(self):
+        last_name = self.cleaned_data.get('last_name')
+
+        if not last_name or not last_name.strip():
+            raise forms.ValidationError(
+                "Last name cannot be empty."
+            )
+
+        return last_name.strip()
+
     def clean_email(self):
         email = self.cleaned_data.get('email')
 
@@ -66,6 +86,26 @@ class ProfileUpdateForm(forms.ModelForm):
             'email',
         ]
 
+    def clean_first_name(self):
+        first_name = self.cleaned_data.get('first_name')
+
+        if not first_name or not first_name.strip():
+            raise forms.ValidationError(
+                "First name cannot be empty."
+            )
+
+        return first_name.strip()
+
+    def clean_last_name(self):
+        last_name = self.cleaned_data.get('last_name')
+
+        if not last_name or not last_name.strip():
+            raise forms.ValidationError(
+                "Last name cannot be empty."
+            )
+
+        return last_name.strip()
+
     def clean_email(self):
         email = self.cleaned_data.get('email')
 
@@ -88,7 +128,6 @@ class ProfileDetailsForm(forms.ModelForm):
         ]
 
 
-        
 class ActivityRecordForm(forms.ModelForm):
 
     class Meta:

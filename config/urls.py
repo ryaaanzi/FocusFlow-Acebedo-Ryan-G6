@@ -22,3 +22,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
 ]
+
+handler404 = 'accounts.views.custom_404'
+handler500 = 'accounts.views.custom_500'

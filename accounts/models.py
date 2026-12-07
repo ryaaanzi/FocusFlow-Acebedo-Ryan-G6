@@ -33,6 +33,14 @@ class Profile(models.Model):
 
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(role__in=['STUDENT', 'ADMIN']),
+                name='valid_profile_role'
+            ),
+        ]
+
     def __str__(self):
         return f"{self.user.username} - {self.role}"
 
@@ -81,6 +89,20 @@ class ActivityRecord(models.Model):
 
     class Meta:
         ordering = ['-recorded_at']
+        constraints = [
+            models.CheckConstraint(
+                condition=~models.Q(activity_name=''),
+                name='activity_name_not_empty'
+            ),
+            models.CheckConstraint(
+                condition=models.Q(activity_type__in=['PRODUCTIVE', 'DISTRACTING']),
+                name='valid_activity_type'
+            ),
+            models.CheckConstraint(
+                condition=models.Q(duration_minutes__gte=1),
+                name='activity_duration_at_least_one'
+            ),
+        ]
 
     def __str__(self):
         return f"{self.activity_name} - {self.user.username}"
